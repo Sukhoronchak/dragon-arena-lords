@@ -29,7 +29,7 @@
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 28px 18px 48px;
     }
@@ -151,7 +151,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 860px;
+      min-width: 760px;
     }
 
     th, td {
@@ -221,7 +221,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      max-width: 520px;
+      max-width: 500px;
       width: calc(100% - 28px);
     }
 
@@ -275,7 +275,7 @@
     <header>
       <div>
         <h1>🐉 Арена Дракона — рейтинг гільдій України</h1>
-        <p class="subtitle">Lords Mobile • Таблиця кубків та швидке оновлення після подій</p>
+        <p class="subtitle">Lords Mobile • Автосортування за кубками (від найбільшого до найменшого)</p>
       </div>
       <div class="badge" id="seasonLabel">Сезон: —</div>
     </header>
@@ -312,9 +312,8 @@
             <th data-sort="rank">#</th>
             <th data-sort="name">Гільдія</th>
             <th data-sort="league">Ліга</th>
-            <th class="num" data-sort="trophies">Кубки</th>
+            <th class="num" data-sort="trophies">Кубки ↓</th>
             <th class="num" data-sort="delta">За сезон</th>
-            <th class="num" data-sort="wins">W / L</th>
             <th class="num" style="cursor:default">Зміна після події</th>
           </tr>
         </thead>
@@ -328,7 +327,7 @@
     </footer>
   </div>
 
-  <!-- Модалка додавання/редагування гільдії -->
+  <!-- Модалка додавання/оновлення гільдії -->
   <dialog id="guildModal">
     <form method="dialog" id="guildForm">
       <h3 style="margin:0">Додати або оновити гільдію</h3>
@@ -343,10 +342,6 @@
         </select>
         <input name="trophies" type="number" min="0" placeholder="Кубки" required />
         <input name="delta" type="number" placeholder="Зміна за сезон" value="0" required />
-        <div style="display:flex;gap:10px">
-          <input name="wins" type="number" min="0" placeholder="Перемоги" value="0" required />
-          <input name="losses" type="number" min="0" placeholder="Поразки" value="0" required />
-        </div>
       </div>
       <div class="form-row">
         <button type="button" id="cancelGuildModal">Скасувати</button>
@@ -362,12 +357,7 @@
       <div class="form-grid">
         <input type="hidden" name="tag" />
         <input name="eventName" placeholder="Назва події (напр. DA #12)" value="Арена Дракона" required />
-        <select name="outcome">
-          <option value="win">Перемога (+1 W)</option>
-          <option value="loss">Поразка (+1 L)</option>
-          <option value="adjust">Лише корекція кубків (без W/L)</option>
-        </select>
-        <input name="change" type="number" placeholder="Зміна кубків (напр. 85 або -45)" required />
+        <input name="change" type="number" placeholder="Зміна кубків (+ перемога, - поразка)" required />
       </div>
       <div class="form-row">
         <button type="button" id="cancelEventModal">Скасувати</button>
@@ -387,24 +377,24 @@
   </dialog>
 
   <script>
-    const STORAGE_KEY = "lm_ua_dragon_arena_v2";
+    const STORAGE_KEY = "lm_ua_dragon_arena_v3";
 
     const DEFAULT_DATA = {
       season: "Грудень 2026",
       updatedAt: "2026-12-26",
       history: [],
       guilds: [
-        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2840, delta: 165, wins: 9, losses: 1 },
-        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2710, delta: 90, wins: 8, losses: 2 },
-        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, delta: -40, wins: 6, losses: 4 },
-        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2265, delta: 120, wins: 7, losses: 3 },
-        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, delta: 0, wins: 5, losses: 5 }
+        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2840, delta: 165 },
+        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2710, delta: 90 },
+        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, delta: -40 },
+        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2265, delta: 120 },
+        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, delta: 0 }
       ]
     };
 
     let state = loadState();
     let sortKey = "trophies";
-    let sortDir = -1;
+    let sortDir = -1; // -1 = від найбільшого до найменшого
 
     function loadState() {
       try {
@@ -423,29 +413,34 @@
     }
 
     async function tryLoadExternalJson() {
-      if (localStorage.getItem(STORAGE_KEY)) return;
       try {
         const res = await fetch("./guilds.json", { cache: "no-store" });
         if (!res.ok) return;
         const json = await res.json();
-        if (Array.isArray(json.guilds)) {
+        if (!Array.isArray(json.guilds)) return;
+
+        const hasLocal = Boolean(localStorage.getItem(STORAGE_KEY));
+        const localUpdated = state.updatedAt || "";
+        const remoteUpdated = json.updatedAt || "";
+
+        if (!hasLocal || remoteUpdated > localUpdated) {
           state = { ...structuredClone(DEFAULT_DATA), ...json, history: json.history || [] };
           render();
         }
       } catch (_) {}
     }
 
-    function applyEvent(tag, change, outcome = "adjust", eventName = "Арена Дракона") {
+    function applyEvent(tag, change, eventName = "Арена Дракона") {
       const g = state.guilds.find(x => x.tag === tag);
       if (!g) return;
 
-      const prev = { trophies: g.trophies, delta: g.delta, wins: g.wins, losses: g.losses };
       const numericChange = Number(change) || 0;
+      const prev = { trophies: g.trophies, delta: g.delta };
 
       g.trophies = Math.max(0, g.trophies + numericChange);
       g.delta += numericChange;
-      if (outcome === "win") g.wins += 1;
-      if (outcome === "loss") g.losses += 1;
+
+      const outcome = numericChange > 0 ? "Перемога" : numericChange < 0 ? "Поразка" : "Без змін";
 
       state.history.unshift({
         id: Date.now(),
@@ -456,6 +451,10 @@
         change: numericChange,
         prev
       });
+
+      // Автосортування після кожної зміни: від найбільшого до найменшого
+      sortKey = "trophies";
+      sortDir = -1;
 
       saveState();
       render();
@@ -468,9 +467,9 @@
       if (g && last.prev) {
         g.trophies = last.prev.trophies;
         g.delta = last.prev.delta;
-        g.wins = last.prev.wins;
-        g.losses = last.prev.losses;
       }
+      sortKey = "trophies";
+      sortDir = -1;
       saveState();
       render();
       renderHistory();
@@ -496,7 +495,6 @@
         .sort((a, b) => {
           if (sortKey === "name") return a.name.localeCompare(b.name, "uk") * sortDir;
           if (sortKey === "league") return a.league.localeCompare(b.league) * sortDir;
-          if (sortKey === "wins") return ((a.wins - a.losses) - (b.wins - b.losses)) * sortDir;
           return (a[sortKey] - b[sortKey]) * sortDir;
         });
     }
@@ -537,7 +535,6 @@
             <td><span class="league">${escapeHtml(g.league)}</span></td>
             <td class="num"><strong>${g.trophies}</strong></td>
             <td class="num ${deltaClass}">${deltaText}</td>
-            <td class="num">${g.wins} / ${g.losses}</td>
             <td class="num">
               <div class="actions">
                 <button class="sm ok-btn" data-quick="${escapeHtml(g.tag)}" data-val="${step}">+${step}</button>
@@ -547,7 +544,7 @@
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Нічого не знайдено</td></tr>`;
+      }).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">Нічого не знайдено</td></tr>`;
     }
 
     function renderHistory() {
@@ -577,7 +574,6 @@
       }[m]));
     }
 
-    // Події таблиці та фільтрів
     document.getElementById("searchInput").addEventListener("input", render);
     document.getElementById("leagueFilter").addEventListener("change", render);
     document.getElementById("stepSelect").addEventListener("change", render);
@@ -597,7 +593,7 @@
     document.getElementById("tbody").addEventListener("click", e => {
       const quickBtn = e.target.closest("button[data-quick]");
       if (quickBtn) {
-        applyEvent(quickBtn.dataset.quick, Number(quickBtn.dataset.val), "adjust", "Швидка корекція");
+        applyEvent(quickBtn.dataset.quick, Number(quickBtn.dataset.val), "Швидка корекція");
         return;
       }
       const eventBtn = e.target.closest("button[data-event]");
@@ -611,7 +607,6 @@
       }
     });
 
-    // Модалка події
     const eventModal = document.getElementById("eventModal");
     document.getElementById("cancelEventModal").addEventListener("click", () => eventModal.close());
     document.getElementById("eventForm").addEventListener("submit", e => {
@@ -620,13 +615,11 @@
       applyEvent(
         String(fd.get("tag")),
         Number(fd.get("change")),
-        String(fd.get("outcome")),
         String(fd.get("eventName")).trim() || "Арена Дракона"
       );
       eventModal.close();
     });
 
-    // Модалка гільдії
     const guildModal = document.getElementById("guildModal");
     document.getElementById("addBtn").addEventListener("click", () => guildModal.showModal());
     document.getElementById("cancelGuildModal").addEventListener("click", () => guildModal.close());
@@ -638,21 +631,20 @@
         name: String(fd.get("name")).trim(),
         league: String(fd.get("league")),
         trophies: Math.max(0, Number(fd.get("trophies"))),
-        delta: Number(fd.get("delta")),
-        wins: Math.max(0, Number(fd.get("wins"))),
-        losses: Math.max(0, Number(fd.get("losses")))
+        delta: Number(fd.get("delta"))
       };
       const idx = state.guilds.findIndex(g => g.tag.toLowerCase() === entry.tag.toLowerCase());
       if (idx >= 0) state.guilds[idx] = entry;
       else state.guilds.push(entry);
 
+      sortKey = "trophies";
+      sortDir = -1;
       saveState();
       guildModal.close();
       e.target.reset();
       render();
     });
 
-    // Історія
     const historyModal = document.getElementById("historyModal");
     document.getElementById("historyBtn").addEventListener("click", () => {
       renderHistory();
@@ -661,7 +653,6 @@
     document.getElementById("closeHistoryModal").addEventListener("click", () => historyModal.close());
     document.getElementById("undoLastBtn").addEventListener("click", undoLastEvent);
 
-    // Імпорт / Експорт / Скидання
     const importFile = document.getElementById("importFile");
     document.getElementById("importBtn").addEventListener("click", () => importFile.click());
     importFile.addEventListener("change", async e => {
@@ -671,6 +662,8 @@
         const parsed = JSON.parse(await file.text());
         if (Array.isArray(parsed.guilds)) {
           state = { ...structuredClone(DEFAULT_DATA), ...parsed, history: parsed.history || [] };
+          sortKey = "trophies";
+          sortDir = -1;
           saveState();
           render();
         }
@@ -691,6 +684,8 @@
     document.getElementById("resetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       state = structuredClone(DEFAULT_DATA);
+      sortKey = "trophies";
+      sortDir = -1;
       render();
     });
 
