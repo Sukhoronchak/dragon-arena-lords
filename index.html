@@ -7,48 +7,53 @@
   <style>
     :root {
       --bg: #0c1018;
-      --panel: #141b29;
-      --panel-2: #1b2436;
+      --panel: rgba(20, 27, 41, 0.86);
+      --panel-2: rgba(27, 36, 54, 0.92);
       --text: #eef3fb;
-      --muted: #93a3be;
+      --muted: #b2c0d6;
       --accent: #f5b82e;
       --accent-2: #4da3ff;
       --ok: #2ecc71;
       --bad: #ff5c5c;
-      --border: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172238 0%, var(--bg) 55%);
+      background:
+        linear-gradient(180deg, rgba(12, 16, 24, 0.62), rgba(12, 16, 24, 0.88)),
+        url("./banner.png") center / cover no-repeat;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
+    @media (min-width: 900px) {
+      body {
+        background-attachment: fixed;
+      }
+    }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 48px; }
     header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 20px;
-  background:
-    linear-gradient(180deg, rgba(12, 16, 24, 0.55), rgba(12, 16, 24, 0.92)),
-    url("./banner.png") center / cover no-repeat;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px 22px;
-}
-
-
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      background: rgba(12, 16, 24, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 22px;
+    }
     h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
     .subtitle { margin: 0; color: var(--muted); }
     .badge {
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(245, 184, 46, 0.14);
-      border: 1px solid rgba(245, 184, 46, 0.35);
+      background: rgba(245, 184, 46, 0.16);
+      border: 1px solid rgba(245, 184, 46, 0.4);
       color: var(--accent);
       font-weight: 600;
       font-size: 0.85rem;
@@ -56,6 +61,7 @@
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     input, select {
       background: var(--panel-2);
+      backdrop-filter: blur(6px);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -65,6 +71,7 @@
     input { flex: 1 1 240px; }
     .table-wrap {
       background: var(--panel);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow-x: auto;
@@ -104,7 +111,7 @@
       border-radius: 6px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(77, 163, 255, 0.15);
+      background: rgba(77, 163, 255, 0.18);
       color: var(--accent-2);
       margin-right: 8px;
     }
@@ -128,6 +135,11 @@
       justify-content: space-between;
       color: var(--muted);
       font-size: 0.86rem;
+      background: rgba(12, 16, 24, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
     }
   </style>
 </head>
@@ -193,11 +205,9 @@
     }[m]));
 
     function buildRanked(guilds) {
-      // Поточні місця за trophies
       const currSorted = [...guilds].sort((a, b) => b.trophies - a.trophies);
       const currRankMap = new Map(currSorted.map((g, i) => [g.tag.toLowerCase(), i + 1]));
 
-      // Попередні місця за prevTrophies (якщо не задано — беремо поточне)
       const prevSorted = [...guilds].sort((a, b) =>
         (b.prevTrophies ?? b.trophies) - (a.prevTrophies ?? a.trophies)
       );
@@ -207,7 +217,7 @@
         const key = g.tag.toLowerCase();
         const rank = currRankMap.get(key);
         const prevRank = g.prevRank ?? prevRankMap.get(key);
-        const shift = prevRank - rank; // > 0 піднялась, < 0 опустилась
+        const shift = prevRank - rank;
         return { ...g, rank, shift };
       });
     }
