@@ -35,11 +35,6 @@
     }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 48px; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: flex-end;
       margin-bottom: 20px;
       background: rgba(12, 16, 24, 0.52);
       backdrop-filter: blur(4px);
@@ -49,15 +44,6 @@
     }
     h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
     .subtitle { margin: 0; color: var(--muted); }
-    .badge {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(245, 184, 46, 0.18);
-      border: 1px solid rgba(245, 184, 46, 0.45);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     input, select {
       background: var(--panel-2);
@@ -159,11 +145,8 @@
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>🐉 Арена Дракона — рейтинг українських гільдій </h1>
-        <p class="subtitle">Lords Mobile • Сортування за кубками (від найбільшого до найменшого)</p>
-      </div>
-      <div class="badge" id="season">Сезон: —</div>
+      <h1>🐉 Арена Дракона — рейтинг українських гільдій</h1>
+      <p class="subtitle">Lords Mobile • Сортування за кубками (від найбільшого до найменшого)</p>
     </header>
 
     <div class="controls">
@@ -200,14 +183,13 @@
 
   <script>
     const FALLBACK = {
-      season: "Грудень 2026",
       updatedAt: "2026-12-26",
       guilds: [
-        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2700, prevTrophies: 2840, delta: -140, emblem: "" },
-        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2750, prevTrophies: 2710, delta: 40, emblem: "" },
-        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, prevTrophies: 2390, delta: 0, emblem: "" },
-        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2800, prevTrophies: 2265, delta: 535, emblem: "" },
-        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, prevTrophies: 1840, delta: 0, emblem: "" }
+        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2700, prevTrophies: 2840, emblem: "" },
+        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2750, prevTrophies: 2710, emblem: "" },
+        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, prevTrophies: 2390, emblem: "" },
+        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2800, prevTrophies: 2265, emblem: "" },
+        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, prevTrophies: 1840, emblem: "" }
       ]
     };
 
@@ -231,7 +213,8 @@
         const rank = currRankMap.get(key);
         const prevRank = g.prevRank ?? prevRankMap.get(key);
         const shift = prevRank - rank;
-        return { ...g, rank, shift };
+        const delta = g.trophies - (g.prevTrophies ?? g.trophies);
+        return { ...g, rank, shift, delta };
       });
     }
 
@@ -248,7 +231,6 @@
       const q = document.getElementById("q").value.trim().toLowerCase();
       const league = document.getElementById("league").value;
 
-      document.getElementById("season").textContent = `Сезон: ${data.season || "—"}`;
       document.getElementById("updated").textContent = `Оновлено: ${data.updatedAt || "—"}`;
 
       const ranked = buildRanked(data.guilds || []);
@@ -260,7 +242,7 @@
       document.getElementById("tbody").innerHTML = filtered.map(g => {
         const topClass = g.rank === 1 ? "top-1" : g.rank === 2 ? "top-2" : g.rank === 3 ? "top-3" : "";
         const cls = g.delta > 0 ? "pos" : g.delta < 0 ? "neg" : "zero";
-        const delta = g.delta > 0 ? `+${g.delta}` : `${g.delta ?? 0}`;
+        const deltaText = g.delta > 0 ? `+${g.delta}` : `${g.delta}`;
         const emblemHtml = g.emblem
           ? `<img class="emblem" src="${esc(g.emblem)}" alt="${esc(g.tag)}" loading="lazy" />`
           : "";
@@ -277,7 +259,7 @@
             </td>
             <td><span class="league">${esc(g.league || "—")}</span></td>
             <td class="num"><strong>${g.trophies}</strong></td>
-            <td class="num ${cls}">${delta}</td>
+            <td class="num ${cls}">${deltaText}</td>
           </tr>
         `;
       }).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted)">Немає даних</td></tr>`;
