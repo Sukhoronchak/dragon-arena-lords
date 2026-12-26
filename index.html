@@ -3,6 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рейтинг українських гільдій — Арена Дракона</title>
+  <style>
+    :root {
+      --bg: #0c1018; --panel: #141b29; --panel-2: #1b2436;
+      --text: #eef3fb; --muted: #93a3be; --accent: #f5b82e;
+      --accent-2: #4da3ff; --ok: #2ecc71; --bad: #ff5c5c;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #172238 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    .subtitle { margin: 0; color: var(--muted); }
+    .badge { padding: 8px 12px; border-radius: 999px; background: rgba(245,184,46,.14); border: 1px solid rgba(245,184,46,.35); color: var(--accent); font-weight: 600; font-size: .85rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; }
+    input { flex: 1 1 240px; }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: .8rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .tag { padding: 3px 8px; border-radius: 6px; font-size: .78rem; font-weight: 700; background: rgba(77,163,255,.15); color: var(--accent-2); margin-right: 8px; }
+    .pos { color: var(--ok); font-weight: 700; }
+    .neg { color: var(--bad); font-weight: 700; }
+    .zero { color: var(--muted); }
+    footer { margin-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: .86rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🐉 Арена Дракона — рейтинг гільдій України</h1>
+        <p class="subtitle">Lords Mobile • Сортування за кубками (від найбільшого до найменшого)</p>
+      </div>
+      <div class="badge" id="season">Сезон: —</div>
+    </header>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Пошук за тегом або назвою..." />
+      <select id="league">
+        <option value="ALL">Усі ліги</option>
+        <option value="Master">Master</option>
+        <option value="Expert">Expert</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Beginner">Beginner</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Гільдія</th>
+            <th>Ліга</th>
+            <th class="num">Кубки</th>
+            <th class="num">За сезон</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span id="updated">Оновлено: —</span>
+      <span>[F&amp;M] UA_DRaGoN_UA</span>
+    </footer>
+  </div>
+
+  <script>
+    let data = { season: "—", updatedAt: "—", guilds: [] };
+
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const league = document.getElementById("league").value;
+
+      document.getElementById("season").textContent = `Сезон: ${data.season || "—"}`;
+      document.getElementById("updated").textContent = `Оновлено: ${data.updatedAt || "—"}`;
+
+      const sorted = [...(data.guilds || [])].sort((a, b) => b.trophies - a.trophies);
+      const filtered = sorted.filter(g =>
+        (league === "ALL" || g.league === league) &&
+        (!q || g.tag.toLowerCase().includes(q) || g.name.toLowerCase().includes(q))
+      );
+
+      document.getElementById("tbody").innerHTML = filtered.map((g, i) => {
+        const cls = g.delta > 0 ? "pos" : g.delta < 0 ? "neg" : "zero";
+        const delta = g.delta > 0 ? `+${g.delta}` : `${g.delta ?? 0}`;
+        return `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td><span class="tag">${esc(g.tag)}</span><strong>${esc(g.name)}</strong></td>
+            <td>${esc(g.league || "—")}</td>
+            <td class="num"><strong>${g.trophies}</strong></td>
+            <td class="num ${cls}">${delta}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted)">Немає даних</td></tr>`;
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("league").addEventListener("change", render);
+
+    fetch("./guilds.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(json => { data = json; render(); })
+      .catch(() => render());
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Рейтинг українських гільдій — Арена Дракона | Lords Mobile</title>
   <style>
     :root {
