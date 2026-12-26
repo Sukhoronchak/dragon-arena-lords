@@ -61,15 +61,36 @@
       border-radius: 14px;
       overflow-x: auto;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
     th, td {
       padding: 13px 14px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      vertical-align: middle;
     }
     th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
     tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .rank-cell {
+      white-space: nowrap;
+      font-weight: 800;
+      width: 100px;
+    }
+    .top-1 { color: #ffd700; }
+    .top-2 { color: #d8dee9; }
+    .top-3 { color: #cd7f32; }
+
+    .move {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .move-up { color: var(--ok); }
+    .move-down { color: var(--bad); }
+
     .tag {
       padding: 3px 8px;
       border-radius: 6px;
@@ -90,6 +111,16 @@
     .pos { color: var(--ok); font-weight: 700; }
     .neg { color: var(--bad); font-weight: 700; }
     .zero { color: var(--muted); }
+
+    footer {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
   </style>
 </head>
 <body>
@@ -127,17 +158,23 @@
         <tbody id="tbody"></tbody>
       </table>
     </div>
+
+    <footer>
+      <span id="updated">Оновлено: —</span>
+      <span>Розробник: [F&amp;M] UA_DRaGoN_UA</span>
+    </footer>
   </div>
 
   <script>
     const FALLBACK = {
       season: "Грудень 2026",
+      updatedAt: "2026-12-26",
       guilds: [
-        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2840, delta: 165 },
-        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2710, delta: 90 },
-        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, delta: -40 },
-        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2265, delta: 120 },
-        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, delta: 0 }
+        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2700, prevTrophies: 2840, delta: -140 },
+        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2750, prevTrophies: 2710, delta: 40 },
+        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, prevTrophies: 2390, delta: 0 },
+        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2800, prevTrophies: 2265, delta: 535 },
+        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, prevTrophies: 1840, delta: 0 }
       ]
     };
 
@@ -147,24 +184,56 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
 
+    function buildRanked(guilds) {
+      // Поточні місця за trophies
+      const currSorted = [...guilds].sort((a, b) => b.trophies - a.trophies);
+      const currRankMap = new Map(currSorted.map((g, i) => [g.tag.toLowerCase(), i + 1]));
+
+      // Попередні місця за prevTrophies (якщо не задано — беремо поточне)
+      const prevSorted = [...guilds].sort((a, b) =>
+        (b.prevTrophies ?? b.trophies) - (a.prevTrophies ?? a.trophies)
+      );
+      const prevRankMap = new Map(prevSorted.map((g, i) => [g.tag.toLowerCase(), i + 1]));
+
+      return currSorted.map(g => {
+        const key = g.tag.toLowerCase();
+        const rank = currRankMap.get(key);
+        const prevRank = g.prevRank ?? prevRankMap.get(key);
+        const shift = prevRank - rank; // > 0 піднялась, < 0 опустилась
+        return { ...g, rank, shift };
+      });
+    }
+
+    function renderMove(shift) {
+      if (!shift) return "";
+      const abs = Math.abs(shift);
+      if (shift > 0) {
+        return `<span class="move move-up" title="Піднялась на ${abs} ${abs === 1 ? 'позицію' : 'позиції/й'}">▲${abs > 1 ? abs : ""}</span>`;
+      }
+      return `<span class="move move-down" title="Опустилась на ${abs} ${abs === 1 ? 'позицію' : 'позиції/й'}">▼${abs > 1 ? abs : ""}</span>`;
+    }
+
     function render() {
       const q = document.getElementById("q").value.trim().toLowerCase();
       const league = document.getElementById("league").value;
 
       document.getElementById("season").textContent = `Сезон: ${data.season || "—"}`;
+      document.getElementById("updated").textContent = `Оновлено: ${data.updatedAt || "—"}`;
 
-      const sorted = [...(data.guilds || [])].sort((a, b) => b.trophies - a.trophies);
-      const filtered = sorted.filter(g =>
+      const ranked = buildRanked(data.guilds || []);
+      const filtered = ranked.filter(g =>
         (league === "ALL" || g.league === league) &&
         (!q || g.tag.toLowerCase().includes(q) || g.name.toLowerCase().includes(q))
       );
 
-      document.getElementById("tbody").innerHTML = filtered.map((g, i) => {
+      document.getElementById("tbody").innerHTML = filtered.map(g => {
+        const topClass = g.rank === 1 ? "top-1" : g.rank === 2 ? "top-2" : g.rank === 3 ? "top-3" : "";
         const cls = g.delta > 0 ? "pos" : g.delta < 0 ? "neg" : "zero";
         const delta = g.delta > 0 ? `+${g.delta}` : `${g.delta ?? 0}`;
+
         return `
           <tr>
-            <td><strong>#${i + 1}</strong></td>
+            <td class="rank-cell ${topClass}">#${g.rank}${renderMove(g.shift)}</td>
             <td><span class="tag">${esc(g.tag)}</span><strong>${esc(g.name)}</strong></td>
             <td><span class="league">${esc(g.league || "—")}</span></td>
             <td class="num"><strong>${g.trophies}</strong></td>
