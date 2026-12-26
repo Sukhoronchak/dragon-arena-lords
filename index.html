@@ -6,36 +6,90 @@
   <title>Рейтинг українських гільдій — Арена Дракона</title>
   <style>
     :root {
-      --bg: #0c1018; --panel: #141b29; --panel-2: #1b2436;
-      --text: #eef3fb; --muted: #93a3be; --accent: #f5b82e;
-      --accent-2: #4da3ff; --ok: #2ecc71; --bad: #ff5c5c;
+      --bg: #0c1018;
+      --panel: #141b29;
+      --panel-2: #1b2436;
+      --text: #eef3fb;
+      --muted: #93a3be;
+      --accent: #f5b82e;
+      --accent-2: #4da3ff;
+      --ok: #2ecc71;
+      --bad: #ff5c5c;
       --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at top, #172238 0%, var(--bg) 55%);
-      color: var(--text); min-height: 100vh;
+      color: var(--text);
+      min-height: 100vh;
     }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 48px; }
-    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
     h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
     .subtitle { margin: 0; color: var(--muted); }
-    .badge { padding: 8px 12px; border-radius: 999px; background: rgba(245,184,46,.14); border: 1px solid rgba(245,184,46,.35); color: var(--accent); font-weight: 600; font-size: .85rem; }
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245, 184, 46, 0.14);
+      border: 1px solid rgba(245, 184, 46, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; }
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+    }
     input { flex: 1 1 240px; }
-    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    th, td { padding: 13px 14px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: .8rem; text-transform: uppercase; }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
     tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .tag { padding: 3px 8px; border-radius: 6px; font-size: .78rem; font-weight: 700; background: rgba(77,163,255,.15); color: var(--accent-2); margin-right: 8px; }
+    .tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(77, 163, 255, 0.15);
+      color: var(--accent-2);
+      margin-right: 8px;
+    }
+    .league {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
     .pos { color: var(--ok); font-weight: 700; }
     .neg { color: var(--bad); font-weight: 700; }
     .zero { color: var(--muted); }
-    footer { margin-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: .86rem; }
   </style>
 </head>
 <body>
@@ -66,31 +120,38 @@
             <th>#</th>
             <th>Гільдія</th>
             <th>Ліга</th>
-            <th class="num">Кубки</th>
+            <th class="num">Кубки ↓</th>
             <th class="num">За сезон</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
-
-    <footer>
-      <span id="updated">Оновлено: —</span>
-      <span>[F&amp;M] UA_DRaGoN_UA</span>
-    </footer>
   </div>
 
   <script>
-    let data = { season: "—", updatedAt: "—", guilds: [] };
+    const FALLBACK = {
+      season: "Грудень 2026",
+      guilds: [
+        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2840, delta: 165 },
+        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2710, delta: 90 },
+        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, delta: -40 },
+        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2265, delta: 120 },
+        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, delta: 0 }
+      ]
+    };
 
-    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    let data = FALLBACK;
+
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
 
     function render() {
       const q = document.getElementById("q").value.trim().toLowerCase();
       const league = document.getElementById("league").value;
 
       document.getElementById("season").textContent = `Сезон: ${data.season || "—"}`;
-      document.getElementById("updated").textContent = `Оновлено: ${data.updatedAt || "—"}`;
 
       const sorted = [...(data.guilds || [])].sort((a, b) => b.trophies - a.trophies);
       const filtered = sorted.filter(g =>
@@ -105,7 +166,7 @@
           <tr>
             <td><strong>#${i + 1}</strong></td>
             <td><span class="tag">${esc(g.tag)}</span><strong>${esc(g.name)}</strong></td>
-            <td>${esc(g.league || "—")}</td>
+            <td><span class="league">${esc(g.league || "—")}</span></td>
             <td class="num"><strong>${g.trophies}</strong></td>
             <td class="num ${cls}">${delta}</td>
           </tr>
@@ -117,705 +178,11 @@
     document.getElementById("league").addEventListener("change", render);
 
     fetch("./guilds.json", { cache: "no-store" })
-      .then(r => r.json())
-      .then(json => { data = json; render(); })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(json => { if (Array.isArray(json.guilds)) { data = json; render(); } })
       .catch(() => render());
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Рейтинг українських гільдій — Арена Дракона | Lords Mobile</title>
-  <style>
-    :root {
-      --bg: #0c1018;
-      --panel: #141b29;
-      --panel-2: #1b2436;
-      --text: #eef3fb;
-      --muted: #93a3be;
-      --accent: #f5b82e;
-      --accent-2: #4da3ff;
-      --ok: #2ecc71;
-      --bad: #ff5c5c;
-      --border: rgba(255, 255, 255, 0.09);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172238 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 18px 48px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: 0.2px;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(245, 184, 46, 0.14);
-      border: 1px solid rgba(245, 184, 46, 0.35);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .card .label {
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .card .val {
-      margin-top: 6px;
-      font-size: 1.45rem;
-      font-weight: 700;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
-
-    input, select, button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.92rem;
-    }
-
-    input {
-      flex: 1 1 220px;
-      min-width: 170px;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-
-    button:hover { background: #243048; }
-    button:active { transform: translateY(1px); }
-
-    button.primary {
-      background: var(--accent);
-      color: #141414;
-      border-color: transparent;
-    }
-
-    button.sm {
-      padding: 5px 9px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
-
-    button.ok-btn { border-color: rgba(46, 204, 113, 0.45); color: #8ff0b6; }
-    button.bad-btn { border-color: rgba(255, 92, 92, 0.45); color: #ff9f9f; }
-
-    .table-wrap {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 760px;
-    }
-
-    th, td {
-      padding: 12px 13px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      user-select: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    th:hover { color: var(--text); }
-
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.025); }
-
-    .rank { font-weight: 800; width: 60px; }
-    .top-1 { color: #ffd700; }
-    .top-2 { color: #d8dee9; }
-    .top-3 { color: #cd7f32; }
-
-    .tag {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(77, 163, 255, 0.15);
-      color: var(--accent-2);
-      margin-right: 8px;
-    }
-
-    .league {
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .delta-pos { color: var(--ok); font-weight: 700; }
-    .delta-neg { color: var(--bad); font-weight: 700; }
-    .delta-zero { color: var(--muted); }
-
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-
-    .actions {
-      display: inline-flex;
-      gap: 6px;
-      justify-content: flex-end;
-      flex-wrap: nowrap;
-    }
-
-    dialog {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      max-width: 500px;
-      width: calc(100% - 28px);
-    }
-
-    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
-
-    .form-grid {
-      display: grid;
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
-
-    .history-list {
-      max-height: 320px;
-      overflow: auto;
-      display: grid;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .history-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    footer {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>🐉 Арена Дракона — рейтинг гільдій України</h1>
-        <p class="subtitle">Lords Mobile • Автосортування за кубками (від найбільшого до найменшого)</p>
-      </div>
-      <div class="badge" id="seasonLabel">Сезон: —</div>
-    </header>
-
-    <section class="stats" id="stats"></section>
-
-    <section class="controls">
-      <input id="searchInput" type="search" placeholder="Пошук за тегом або назвою гільдії..." />
-      <select id="leagueFilter">
-        <option value="ALL">Усі ліги</option>
-        <option value="Master">Master</option>
-        <option value="Expert">Expert</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Beginner">Beginner</option>
-      </select>
-      <select id="stepSelect" title="Крок швидкої зміни кубків">
-        <option value="25">Крок ±25</option>
-        <option value="50" selected>Крок ±50</option>
-        <option value="100">Крок ±100</option>
-        <option value="150">Крок ±150</option>
-      </select>
-      <button id="addBtn" class="primary">+ Додати / гільдія</button>
-      <button id="historyBtn">Історія (<span id="historyCount">0</span>)</button>
-      <button id="importBtn">Імпорт JSON</button>
-      <input id="importFile" type="file" accept="application/json" hidden />
-      <button id="exportBtn">Експорт JSON</button>
-      <button id="resetBtn">Скинути</button>
-    </section>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="rank">#</th>
-            <th data-sort="name">Гільдія</th>
-            <th data-sort="league">Ліга</th>
-            <th class="num" data-sort="trophies">Кубки ↓</th>
-            <th class="num" data-sort="delta">За сезон</th>
-            <th class="num" style="cursor:default">Зміна після події</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-
-    <footer>
-      <span id="updatedAt">Дані: локальний кеш / guilds.json</span>
-      <span>Інструмент для спільноти • [F&amp;M] UA_DRaGoN_UA</span>
-    </footer>
-  </div>
-
-  <!-- Модалка додавання/оновлення гільдії -->
-  <dialog id="guildModal">
-    <form method="dialog" id="guildForm">
-      <h3 style="margin:0">Додати або оновити гільдію</h3>
-      <div class="form-grid">
-        <input name="tag" placeholder="Тег (наприклад, F&M)" required />
-        <input name="name" placeholder="Назва гільдії" required />
-        <select name="league">
-          <option value="Master">Master</option>
-          <option value="Expert">Expert</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Beginner">Beginner</option>
-        </select>
-        <input name="trophies" type="number" min="0" placeholder="Кубки" required />
-        <input name="delta" type="number" placeholder="Зміна за сезон" value="0" required />
-      </div>
-      <div class="form-row">
-        <button type="button" id="cancelGuildModal">Скасувати</button>
-        <button type="submit" class="primary">Зберегти</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Модалка запису результату події -->
-  <dialog id="eventModal">
-    <form method="dialog" id="eventForm">
-      <h3 id="eventTitle" style="margin:0">Результат події Арени Дракона</h3>
-      <div class="form-grid">
-        <input type="hidden" name="tag" />
-        <input name="eventName" placeholder="Назва події (напр. DA #12)" value="Арена Дракона" required />
-        <input name="change" type="number" placeholder="Зміна кубків (+ перемога, - поразка)" required />
-      </div>
-      <div class="form-row">
-        <button type="button" id="cancelEventModal">Скасувати</button>
-        <button type="submit" class="primary">Застосувати</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Модалка історії подій -->
-  <dialog id="historyModal">
-    <h3 style="margin:0">Історія змін кубків</h3>
-    <div class="history-list" id="historyList"></div>
-    <div class="form-row">
-      <button type="button" id="undoLastBtn" class="bad-btn">Відкотити останню подію</button>
-      <button type="button" id="closeHistoryModal">Закрити</button>
-    </div>
-  </dialog>
-
-  <script>
-    const STORAGE_KEY = "lm_ua_dragon_arena_v3";
-
-    const DEFAULT_DATA = {
-      season: "Грудень 2026",
-      updatedAt: "2026-12-26",
-      history: [],
-      guilds: [
-        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2840, delta: 165 },
-        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2710, delta: 90 },
-        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, delta: -40 },
-        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2265, delta: 120 },
-        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, delta: 0 }
-      ]
-    };
-
-    let state = loadState();
-    let sortKey = "trophies";
-    let sortDir = -1; // -1 = від найбільшого до найменшого
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return { ...structuredClone(DEFAULT_DATA), ...parsed, history: parsed.history || [] };
-        }
-      } catch (_) {}
-      return structuredClone(DEFAULT_DATA);
-    }
-
-    function saveState() {
-      state.updatedAt = new Date().toISOString().slice(0, 10);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    async function tryLoadExternalJson() {
-      try {
-        const res = await fetch("./guilds.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (!Array.isArray(json.guilds)) return;
-
-        const hasLocal = Boolean(localStorage.getItem(STORAGE_KEY));
-        const localUpdated = state.updatedAt || "";
-        const remoteUpdated = json.updatedAt || "";
-
-        if (!hasLocal || remoteUpdated > localUpdated) {
-          state = { ...structuredClone(DEFAULT_DATA), ...json, history: json.history || [] };
-          render();
-        }
-      } catch (_) {}
-    }
-
-    function applyEvent(tag, change, eventName = "Арена Дракона") {
-      const g = state.guilds.find(x => x.tag === tag);
-      if (!g) return;
-
-      const numericChange = Number(change) || 0;
-      const prev = { trophies: g.trophies, delta: g.delta };
-
-      g.trophies = Math.max(0, g.trophies + numericChange);
-      g.delta += numericChange;
-
-      const outcome = numericChange > 0 ? "Перемога" : numericChange < 0 ? "Поразка" : "Без змін";
-
-      state.history.unshift({
-        id: Date.now(),
-        time: new Date().toLocaleString("uk-UA", { hour12: false }),
-        tag: g.tag,
-        eventName,
-        outcome,
-        change: numericChange,
-        prev
-      });
-
-      // Автосортування після кожної зміни: від найбільшого до найменшого
-      sortKey = "trophies";
-      sortDir = -1;
-
-      saveState();
-      render();
-    }
-
-    function undoLastEvent() {
-      const last = state.history.shift();
-      if (!last) return;
-      const g = state.guilds.find(x => x.tag === last.tag);
-      if (g && last.prev) {
-        g.trophies = last.prev.trophies;
-        g.delta = last.prev.delta;
-      }
-      sortKey = "trophies";
-      sortDir = -1;
-      saveState();
-      render();
-      renderHistory();
-    }
-
-    function getSortedGuilds() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const league = document.getElementById("leagueFilter").value;
-
-      const baseRanked = [...state.guilds].sort((a, b) => b.trophies - a.trophies);
-      const rankMap = new Map(baseRanked.map((g, idx) => [g.tag.toLowerCase(), idx + 1]));
-
-      return state.guilds
-        .map(g => ({ ...g, rank: rankMap.get(g.tag.toLowerCase()) ?? 999 }))
-        .filter(g => {
-          const matchesLeague = league === "ALL" || g.league === league;
-          const matchesQuery =
-            !q ||
-            g.tag.toLowerCase().includes(q) ||
-            g.name.toLowerCase().includes(q);
-          return matchesLeague && matchesQuery;
-        })
-        .sort((a, b) => {
-          if (sortKey === "name") return a.name.localeCompare(b.name, "uk") * sortDir;
-          if (sortKey === "league") return a.league.localeCompare(b.league) * sortDir;
-          return (a[sortKey] - b[sortKey]) * sortDir;
-        });
-    }
-
-    function renderStats() {
-      const guilds = state.guilds;
-      const leader = [...guilds].sort((a, b) => b.trophies - a.trophies)[0];
-      const avg = guilds.length
-        ? Math.round(guilds.reduce((s, g) => s + g.trophies, 0) / guilds.length)
-        : 0;
-
-      document.getElementById("stats").innerHTML = `
-        <div class="card"><div class="label">Гільдій у списку</div><div class="val">${guilds.length}</div></div>
-        <div class="card"><div class="label">Лідер за кубками</div><div class="val">${leader ? `[${leader.tag}] ${leader.trophies}` : "—"}</div></div>
-        <div class="card"><div class="label">Середній показник</div><div class="val">${avg}</div></div>
-      `;
-    }
-
-    function render() {
-      document.getElementById("seasonLabel").textContent = `Сезон: ${state.season || "—"}`;
-      document.getElementById("updatedAt").textContent = `Оновлено: ${state.updatedAt || "локально"}`;
-      document.getElementById("historyCount").textContent = state.history.length;
-      renderStats();
-
-      const step = Number(document.getElementById("stepSelect").value) || 50;
-      const rows = getSortedGuilds();
-      const tbody = document.getElementById("tbody");
-
-      tbody.innerHTML = rows.map(g => {
-        const topClass = g.rank === 1 ? "top-1" : g.rank === 2 ? "top-2" : g.rank === 3 ? "top-3" : "";
-        const deltaClass = g.delta > 0 ? "delta-pos" : g.delta < 0 ? "delta-neg" : "delta-zero";
-        const deltaText = g.delta > 0 ? `+${g.delta}` : `${g.delta}`;
-
-        return `
-          <tr>
-            <td class="rank ${topClass}">#${g.rank}</td>
-            <td><span class="tag">${escapeHtml(g.tag)}</span><strong>${escapeHtml(g.name)}</strong></td>
-            <td><span class="league">${escapeHtml(g.league)}</span></td>
-            <td class="num"><strong>${g.trophies}</strong></td>
-            <td class="num ${deltaClass}">${deltaText}</td>
-            <td class="num">
-              <div class="actions">
-                <button class="sm ok-btn" data-quick="${escapeHtml(g.tag)}" data-val="${step}">+${step}</button>
-                <button class="sm bad-btn" data-quick="${escapeHtml(g.tag)}" data-val="${-step}">-${step}</button>
-                <button class="sm" data-event="${escapeHtml(g.tag)}">Подія</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">Нічого не знайдено</td></tr>`;
-    }
-
-    function renderHistory() {
-      const box = document.getElementById("historyList");
-      if (!state.history.length) {
-        box.innerHTML = `<div style="color:var(--muted)">Записів ще немає</div>`;
-        return;
-      }
-      box.innerHTML = state.history.map(h => {
-        const sign = h.change > 0 ? `+${h.change}` : `${h.change}`;
-        const cls = h.change > 0 ? "delta-pos" : h.change < 0 ? "delta-neg" : "delta-zero";
-        return `
-          <div class="history-item">
-            <div>
-              <strong>[${escapeHtml(h.tag)}]</strong> ${escapeHtml(h.eventName)}
-              <div style="color:var(--muted);font-size:0.78rem">${escapeHtml(h.time)} • ${h.outcome}</div>
-            </div>
-            <div class="${cls}">${sign}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("leagueFilter").addEventListener("change", render);
-    document.getElementById("stepSelect").addEventListener("change", render);
-
-    document.querySelectorAll("th[data-sort]").forEach(th => {
-      th.addEventListener("click", () => {
-        const key = th.dataset.sort;
-        if (sortKey === key) sortDir *= -1;
-        else {
-          sortKey = key;
-          sortDir = key === "name" || key === "league" ? 1 : -1;
-        }
-        render();
-      });
-    });
-
-    document.getElementById("tbody").addEventListener("click", e => {
-      const quickBtn = e.target.closest("button[data-quick]");
-      if (quickBtn) {
-        applyEvent(quickBtn.dataset.quick, Number(quickBtn.dataset.val), "Швидка корекція");
-        return;
-      }
-      const eventBtn = e.target.closest("button[data-event]");
-      if (eventBtn) {
-        const tag = eventBtn.dataset.event;
-        const form = document.getElementById("eventForm");
-        form.elements.tag.value = tag;
-        form.elements.change.value = "";
-        document.getElementById("eventTitle").textContent = `Результат події — [${tag}]`;
-        document.getElementById("eventModal").showModal();
-      }
-    });
-
-    const eventModal = document.getElementById("eventModal");
-    document.getElementById("cancelEventModal").addEventListener("click", () => eventModal.close());
-    document.getElementById("eventForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      applyEvent(
-        String(fd.get("tag")),
-        Number(fd.get("change")),
-        String(fd.get("eventName")).trim() || "Арена Дракона"
-      );
-      eventModal.close();
-    });
-
-    const guildModal = document.getElementById("guildModal");
-    document.getElementById("addBtn").addEventListener("click", () => guildModal.showModal());
-    document.getElementById("cancelGuildModal").addEventListener("click", () => guildModal.close());
-    document.getElementById("guildForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const entry = {
-        tag: String(fd.get("tag")).trim(),
-        name: String(fd.get("name")).trim(),
-        league: String(fd.get("league")),
-        trophies: Math.max(0, Number(fd.get("trophies"))),
-        delta: Number(fd.get("delta"))
-      };
-      const idx = state.guilds.findIndex(g => g.tag.toLowerCase() === entry.tag.toLowerCase());
-      if (idx >= 0) state.guilds[idx] = entry;
-      else state.guilds.push(entry);
-
-      sortKey = "trophies";
-      sortDir = -1;
-      saveState();
-      guildModal.close();
-      e.target.reset();
-      render();
-    });
-
-    const historyModal = document.getElementById("historyModal");
-    document.getElementById("historyBtn").addEventListener("click", () => {
-      renderHistory();
-      historyModal.showModal();
-    });
-    document.getElementById("closeHistoryModal").addEventListener("click", () => historyModal.close());
-    document.getElementById("undoLastBtn").addEventListener("click", undoLastEvent);
-
-    const importFile = document.getElementById("importFile");
-    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
-    importFile.addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed.guilds)) {
-          state = { ...structuredClone(DEFAULT_DATA), ...parsed, history: parsed.history || [] };
-          sortKey = "trophies";
-          sortDir = -1;
-          saveState();
-          render();
-        }
-      } catch (_) {}
-      importFile.value = "";
-    });
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "guilds.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(DEFAULT_DATA);
-      sortKey = "trophies";
-      sortDir = -1;
-      render();
-    });
 
     render();
-    tryLoadExternalJson();
   </script>
 </body>
 </html>
