@@ -1,0 +1,765 @@
+{
+  "updatedAt": "2026-12-27",
+  "guilds": [
+    {
+      "tag": "F&M",
+      "name": "Fight and Move UKR",
+      "league": "Master League",
+      "trophies": 12403,
+      "prevTrophies": 12403,
+      "emblem": ""
+    },
+    {
+      "tag": "WUA",
+      "name": "WarriorsUkraine",
+      "league": "Master League",
+      "trophies": 11148,
+      "prevTrophies": 11148,
+      "emblem": ""
+    },
+    {
+      "tag": "UKF",
+      "name": "Ukrainian family",
+      "league": "Master League",
+      "trophies": 10749,
+      "prevTrophies": 10749,
+      "emblem": ""
+    },
+    {
+      "tag": "ua1",
+      "name": "Angel Of Light 1",
+      "league": "Master League",
+      "trophies": 10741,
+      "prevTrophies": 10741,
+      "emblem": ""
+    },
+    {
+      "tag": "DWR",
+      "name": "HECKOPEHI UA",
+      "league": "Master League",
+      "trophies": 10621,
+      "prevTrophies": 10621,
+      "emblem": ""
+    },
+    {
+      "tag": "TUA",
+      "name": "Ukraine",
+      "league": "Master League",
+      "trophies": 10404,
+      "prevTrophies": 10404,
+      "emblem": ""
+    },
+    {
+      "tag": "LUA",
+      "name": "lviv ua",
+      "league": "Master League",
+      "trophies": 10227,
+      "prevTrophies": 10227,
+      "emblem": ""
+    },
+    {
+      "tag": "RoD",
+      "name": "REIGN OF DARK",
+      "league": "Master League",
+      "trophies": 10000,
+      "prevTrophies": 10000,
+      "emblem": ""
+    },
+    {
+      "tag": "UAl",
+      "name": "Ukrainian Lions",
+      "league": "Master League",
+      "trophies": 9979,
+      "prevTrophies": 9979,
+      "emblem": ""
+    },
+    {
+      "tag": "ZSU",
+      "name": "Ukraine in the Worl",
+      "league": "Master League",
+      "trophies": 9624,
+      "prevTrophies": 9624,
+      "emblem": ""
+    },
+    {
+      "tag": "PoD",
+      "name": "ALSI",
+      "league": "Master League",
+      "trophies": 9218,
+      "prevTrophies": 9218,
+      "emblem": ""
+    },
+    {
+      "tag": "99Z",
+      "name": "99Z",
+      "league": "Master League",
+      "trophies": 9041,
+      "prevTrophies": 9041,
+      "emblem": ""
+    },
+    {
+      "tag": "UA|",
+      "name": "Titans of Ukraine",
+      "league": "Master League",
+      "trophies": 9034,
+      "prevTrophies": 9034,
+      "emblem": ""
+    },
+    {
+      "tag": "*UA",
+      "name": "Immortal Otamans",
+      "league": "Master League",
+      "trophies": 8999,
+      "prevTrophies": 8999,
+      "emblem": ""
+    },
+    {
+      "tag": "U/K",
+      "name": "Love is Ukraine 123",
+      "league": "Master League",
+      "trophies": 8817,
+      "prevTrophies": 8817,
+      "emblem": ""
+    },
+    {
+      "tag": "UFD",
+      "name": "Aegis Of Immortal",
+      "league": "Master League",
+      "trophies": 8725,
+      "prevTrophies": 8725,
+      "emblem": ""
+    },
+    {
+      "tag": "@RF",
+      "name": "Real Fun",
+      "league": "Master League",
+      "trophies": 8715,
+      "prevTrophies": 8715,
+      "emblem": ""
+    },
+    {
+      "tag": "sh7",
+      "name": "shOK",
+      "league": "Master League",
+      "trophies": 8617,
+      "prevTrophies": 8617,
+      "emblem": ""
+    },
+    {
+      "tag": "Ua;",
+      "name": "Ukraine Unbreakable",
+      "league": "Master League",
+      "trophies": 8605,
+      "prevTrophies": 8605,
+      "emblem": ""
+    },
+    {
+      "tag": "Chu",
+      "name": "CrazyHouseUA",
+      "league": "Master League",
+      "trophies": 8431,
+      "prevTrophies": 8431,
+      "emblem": ""
+    },
+    {
+      "tag": "FB@",
+      "name": "Home Land Ukraine",
+      "league": "Master League",
+      "trophies": 8278,
+      "prevTrophies": 8278,
+      "emblem": ""
+    },
+    {
+      "tag": "UXM",
+      "name": "Ukraine foreveR",
+      "league": "Master League",
+      "trophies": 8268,
+      "prevTrophies": 8268,
+      "emblem": ""
+    },
+    {
+      "tag": "~UA",
+      "name": "Trident Strike",
+      "league": "Master League",
+      "trophies": 7995,
+      "prevTrophies": 7995,
+      "emblem": ""
+    },
+    {
+      "tag": "U#A",
+      "name": "VIDVAGA",
+      "league": "Master League",
+      "trophies": 7967,
+      "prevTrophies": 7967,
+      "emblem": ""
+    },
+    {
+      "tag": "UaQ",
+      "name": "Ukrainian Unity",
+      "league": "Master League",
+      "trophies": 7943,
+      "prevTrophies": 7943,
+      "emblem": ""
+    },
+    {
+      "tag": "Pyx",
+      "name": "KO3AK",
+      "league": "Master League",
+      "trophies": 7867,
+      "prevTrophies": 7867,
+      "emblem": ""
+    },
+    {
+      "tag": "3cY",
+      "name": "VOLYA",
+      "league": "Master League",
+      "trophies": 7776,
+      "prevTrophies": 7776,
+      "emblem": ""
+    },
+    {
+      "tag": "WlF",
+      "name": "Zgraja",
+      "league": "Master League",
+      "trophies": 7717,
+      "prevTrophies": 7717,
+      "emblem": ""
+    },
+    {
+      "tag": "U@A",
+      "name": "NEZLAMNI UKR",
+      "league": "Master League",
+      "trophies": 7592,
+      "prevTrophies": 7592,
+      "emblem": ""
+    },
+    {
+      "tag": "U@*",
+      "name": "Ukraine Only UA",
+      "league": "Master League",
+      "trophies": 7543,
+      "prevTrophies": 7543,
+      "emblem": ""
+    },
+    {
+      "tag": "UA'",
+      "name": "Ukrainian Empire",
+      "league": "Master League",
+      "trophies": 7499,
+      "prevTrophies": 7499,
+      "emblem": ""
+    },
+    {
+      "tag": "F@B",
+      "name": "Ukrainian Familyy",
+      "league": "Master League",
+      "trophies": 7460,
+      "prevTrophies": 7460,
+      "emblem": ""
+    },
+    {
+      "tag": "BUa",
+      "name": "The Brave Ukrainian",
+      "league": "Master League",
+      "trophies": 7380,
+      "prevTrophies": 7380,
+      "emblem": ""
+    },
+    {
+      "tag": "U|K",
+      "name": "UkrainianWarriors",
+      "league": "Master League",
+      "trophies": 7312,
+      "prevTrophies": 7312,
+      "emblem": ""
+    },
+    {
+      "tag": "U|W",
+      "name": "Ukrainian warriors",
+      "league": "Master League",
+      "trophies": 7271,
+      "prevTrophies": 7271,
+      "emblem": ""
+    },
+    {
+      "tag": "UAF",
+      "name": "Ukraine is free",
+      "league": "Master League",
+      "trophies": 7153,
+      "prevTrophies": 7153,
+      "emblem": ""
+    },
+    {
+      "tag": "Upa",
+      "name": "Ukrainian pally arm",
+      "league": "Master League",
+      "trophies": 7138,
+      "prevTrophies": 7138,
+      "emblem": ""
+    },
+    {
+      "tag": "bit",
+      "name": "KYIV UA",
+      "league": "Master League",
+      "trophies": 7037,
+      "prevTrophies": 7037,
+      "emblem": ""
+    },
+    {
+      "tag": "UK+",
+      "name": "STALKERS",
+      "league": "Master League",
+      "trophies": 7009,
+      "prevTrophies": 7009,
+      "emblem": ""
+    },
+    {
+      "tag": "UA:",
+      "name": "UKRAINA 1",
+      "league": "Master League",
+      "trophies": 6896,
+      "prevTrophies": 6896,
+      "emblem": ""
+    },
+    {
+      "tag": "UAi",
+      "name": "UA international",
+      "league": "Master League",
+      "trophies": 6828,
+      "prevTrophies": 6828,
+      "emblem": ""
+    },
+    {
+      "tag": "WNS",
+      "name": "WINNERS",
+      "league": "Master League",
+      "trophies": 6756,
+      "prevTrophies": 6756,
+      "emblem": ""
+    },
+    {
+      "tag": "Ngu",
+      "name": "UANgu",
+      "league": "Master League",
+      "trophies": 6670,
+      "prevTrophies": 6670,
+      "emblem": ""
+    },
+    {
+      "tag": "YUA",
+      "name": "HALLlA YKPAIHA",
+      "league": "Master League",
+      "trophies": 6652,
+      "prevTrophies": 6652,
+      "emblem": ""
+    },
+    {
+      "tag": "!UA",
+      "name": "Vilni lyudy",
+      "league": "Master League",
+      "trophies": 6540,
+      "prevTrophies": 6540,
+      "emblem": ""
+    },
+    {
+      "tag": "SVG",
+      "name": "SeVeN Gildiya",
+      "league": "Master League",
+      "trophies": 6514,
+      "prevTrophies": 6514,
+      "emblem": ""
+    },
+    {
+      "tag": "UAG",
+      "name": "LEGION UA",
+      "league": "Master League",
+      "trophies": 6330,
+      "prevTrophies": 6330,
+      "emblem": ""
+    },
+    {
+      "tag": "uua",
+      "name": "Strong together UA",
+      "league": "Master League",
+      "trophies": 6326,
+      "prevTrophies": 6326,
+      "emblem": ""
+    },
+    {
+      "tag": "#UA",
+      "name": "Ukraine Forever UA",
+      "league": "Master League",
+      "trophies": 6145,
+      "prevTrophies": 6145,
+      "emblem": ""
+    },
+    {
+      "tag": "Uaa",
+      "name": "UKRAINE GOLD",
+      "league": "Master League",
+      "trophies": 6041,
+      "prevTrophies": 6041,
+      "emblem": ""
+    },
+    {
+      "tag": "AUA",
+      "name": "UkrainianKingdom147",
+      "league": "Master League",
+      "trophies": 6019,
+      "prevTrophies": 6019,
+      "emblem": ""
+    },
+    {
+      "tag": "UAW",
+      "name": "Ukrainian Wolves",
+      "league": "Master League",
+      "trophies": 5876,
+      "prevTrophies": 5876,
+      "emblem": ""
+    },
+    {
+      "tag": "U:A",
+      "name": "SICH",
+      "league": "Master League",
+      "trophies": 5808,
+      "prevTrophies": 5808,
+      "emblem": ""
+    },
+    {
+      "tag": "UAn",
+      "name": "Zalizna Sotnja",
+      "league": "Master League",
+      "trophies": 5716,
+      "prevTrophies": 5716,
+      "emblem": ""
+    },
+    {
+      "tag": "pnx",
+      "name": "UA Head Hunters",
+      "league": "Master League",
+      "trophies": 5692,
+      "prevTrophies": 5692,
+      "emblem": ""
+    },
+    {
+      "tag": "Ua0",
+      "name": "NULIOVYI RUBIZH",
+      "league": "Master League",
+      "trophies": 5623,
+      "prevTrophies": 5623,
+      "emblem": ""
+    },
+    {
+      "tag": "YKP",
+      "name": "HE3JIAMHI KO3AKU",
+      "league": "Master League",
+      "trophies": 5582,
+      "prevTrophies": 5582,
+      "emblem": ""
+    },
+    {
+      "tag": ":WW",
+      "name": "UkrainianWhiteWolf",
+      "league": "Master League",
+      "trophies": 5419,
+      "prevTrophies": 5419,
+      "emblem": ""
+    },
+    {
+      "tag": "aUA",
+      "name": "UAL",
+      "league": "Master League",
+      "trophies": 5376,
+      "prevTrophies": 5376,
+      "emblem": ""
+    },
+    {
+      "tag": "UA*",
+      "name": "Ukrainians Order",
+      "league": "Master League",
+      "trophies": 5330,
+      "prevTrophies": 5330,
+      "emblem": ""
+    },
+    {
+      "tag": "*DJ",
+      "name": "Dawn of Justice",
+      "league": "Master League",
+      "trophies": 5296,
+      "prevTrophies": 5296,
+      "emblem": ""
+    },
+    {
+      "tag": "UKB",
+      "name": "Berserk UA",
+      "league": "Master League",
+      "trophies": 5275,
+      "prevTrophies": 5275,
+      "emblem": ""
+    },
+    {
+      "tag": "U09",
+      "name": "UA09",
+      "league": "Master League",
+      "trophies": 5234,
+      "prevTrophies": 5234,
+      "emblem": ""
+    },
+    {
+      "tag": ">UA",
+      "name": "Legion of Ukraine",
+      "league": "Master League",
+      "trophies": 5225,
+      "prevTrophies": 5225,
+      "emblem": ""
+    },
+    {
+      "tag": "2kk",
+      "name": "Ukraine the Best",
+      "league": "Master League",
+      "trophies": 5032,
+      "prevTrophies": 5032,
+      "emblem": ""
+    },
+    {
+      "tag": "UA,",
+      "name": "3CY CLAVA YKPAIHI",
+      "league": "Master League",
+      "trophies": 4852,
+      "prevTrophies": 4852,
+      "emblem": ""
+    },
+    {
+      "tag": "UIA",
+      "name": "Sons of Ukraine",
+      "league": "Master League",
+      "trophies": 4848,
+      "prevTrophies": 4848,
+      "emblem": ""
+    },
+    {
+      "tag": "UKr",
+      "name": "Ukrainian Leaders",
+      "league": "Master League",
+      "trophies": 4739,
+      "prevTrophies": 4739,
+      "emblem": ""
+    },
+    {
+      "tag": "3CY",
+      "name": "X A O C",
+      "league": "Master League",
+      "trophies": 4694,
+      "prevTrophies": 4694,
+      "emblem": ""
+    },
+    {
+      "tag": "UUK",
+      "name": "Ukrainian Cossacks",
+      "league": "Master League",
+      "trophies": 4689,
+      "prevTrophies": 4689,
+      "emblem": ""
+    },
+    {
+      "tag": "#MY",
+      "name": "Golden Avengers",
+      "league": "Master League",
+      "trophies": 4638,
+      "prevTrophies": 4638,
+      "emblem": ""
+    },
+    {
+      "tag": "UAU",
+      "name": "Unbreakable",
+      "league": "Master League",
+      "trophies": 4635,
+      "prevTrophies": 4635,
+      "emblem": ""
+    },
+    {
+      "tag": "UAr",
+      "name": "OneSoul OneUkraine",
+      "league": "Master League",
+      "trophies": 4404,
+      "prevTrophies": 4404,
+      "emblem": ""
+    },
+    {
+      "tag": "YkP",
+      "name": "YKRAiiHA PYCb",
+      "league": "Master League",
+      "trophies": 4344,
+      "prevTrophies": 4344,
+      "emblem": ""
+    },
+    {
+      "tag": "UAN",
+      "name": "Sudore et sanguine",
+      "league": "Master League",
+      "trophies": 4257,
+      "prevTrophies": 4257,
+      "emblem": ""
+    },
+    {
+      "tag": "~x~",
+      "name": "Ukraine 2025",
+      "league": "Master League",
+      "trophies": 4155,
+      "prevTrophies": 4155,
+      "emblem": ""
+    },
+    {
+      "tag": "1UK",
+      "name": "1UK",
+      "league": "Master League",
+      "trophies": 4044,
+      "prevTrophies": 4044,
+      "emblem": ""
+    },
+    {
+      "tag": "U/1",
+      "name": "1s2 Made in Ukraine",
+      "league": "Expert League II",
+      "trophies": 3843,
+      "prevTrophies": 3843,
+      "emblem": ""
+    },
+    {
+      "tag": "1UA",
+      "name": "Cossacks UA",
+      "league": "Expert League II",
+      "trophies": 3842,
+      "prevTrophies": 3842,
+      "emblem": ""
+    },
+    {
+      "tag": "GtU",
+      "name": "Glory to UA",
+      "league": "Expert League II",
+      "trophies": 3475,
+      "prevTrophies": 3475,
+      "emblem": ""
+    },
+    {
+      "tag": "=UA",
+      "name": "Bonds Unbroken",
+      "league": "Expert League II",
+      "trophies": 3343,
+      "prevTrophies": 3343,
+      "emblem": ""
+    },
+    {
+      "tag": "FUA",
+      "name": "FriendsUA",
+      "league": "Expert League I",
+      "trophies": 3036,
+      "prevTrophies": 3036,
+      "emblem": ""
+    },
+    {
+      "tag": "UAK",
+      "name": "warriors world",
+      "league": "Expert League I",
+      "trophies": 3034,
+      "prevTrophies": 3034,
+      "emblem": ""
+    },
+    {
+      "tag": "UA^",
+      "name": "UkraineTogether",
+      "league": "Expert League I",
+      "trophies": 2717,
+      "prevTrophies": 2717,
+      "emblem": ""
+    },
+    {
+      "tag": "Wow",
+      "name": "WOLVES OF WAR",
+      "league": "Advanced League II",
+      "trophies": 2488,
+      "prevTrophies": 2488,
+      "emblem": ""
+    },
+    {
+      "tag": "#KC",
+      "name": "AVP",
+      "league": "Advanced League II",
+      "trophies": 2213,
+      "prevTrophies": 2213,
+      "emblem": ""
+    },
+    {
+      "tag": "UAL",
+      "name": "UAJ",
+      "league": "Advanced League I",
+      "trophies": 2183,
+      "prevTrophies": 2183,
+      "emblem": ""
+    },
+    {
+      "tag": "YPD",
+      "name": "Asylum for travelers",
+      "league": "Advanced League I",
+      "trophies": 1940,
+      "prevTrophies": 1940,
+      "emblem": ""
+    },
+    {
+      "tag": "OUN",
+      "name": "UPA",
+      "league": "Advanced League I",
+      "trophies": 1825,
+      "prevTrophies": 1825,
+      "emblem": ""
+    },
+    {
+      "tag": "UA$",
+      "name": "Mega Empire UA",
+      "league": "Advanced League I",
+      "trophies": 1733,
+      "prevTrophies": 1733,
+      "emblem": ""
+    },
+    {
+      "tag": "@Ua",
+      "name": "Phantom Guild UA",
+      "league": "Intermediate League I",
+      "trophies": 1259,
+      "prevTrophies": 1259,
+      "emblem": ""
+    },
+    {
+      "tag": "N_K",
+      "name": "Nord King",
+      "league": "Beginner League II",
+      "trophies": 721,
+      "prevTrophies": 721,
+      "emblem": ""
+    },
+    {
+      "tag": "UA\"",
+      "name": "VILNI",
+      "league": "Beginner League I",
+      "trophies": 404,
+      "prevTrophies": 404,
+      "emblem": ""
+    },
+    {
+      "tag": "u1u",
+      "name": "CKOPO TTEPEMOrA",
+      "league": "Newbie League",
+      "trophies": 0,
+      "prevTrophies": 0,
+      "emblem": ""
+    },
+    {
+      "tag": "1sr",
+      "name": "BAtl bon",
+      "league": "Newbie League",
+      "trophies": 0,
+      "prevTrophies": 0,
+      "emblem": ""
+    }
+  ]
+}
