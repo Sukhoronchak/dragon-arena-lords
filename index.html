@@ -121,6 +121,7 @@
       font-weight: 600;
       background: var(--panel-2);
       border: 1px solid var(--border);
+      white-space: nowrap;
     }
     .pos { color: var(--ok); font-weight: 700; }
     .neg { color: var(--bad); font-weight: 700; }
@@ -153,10 +154,16 @@
       <input id="q" type="search" placeholder="Пошук за тегом або назвою..." />
       <select id="league">
         <option value="ALL">Усі ліги</option>
-        <option value="Master">Master</option>
-        <option value="Expert">Expert</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Beginner">Beginner</option>
+        <option value="Master League">Master League</option>
+        <option value="Expert League II">Expert League II</option>
+        <option value="Expert League I">Expert League I</option>
+        <option value="Advanced League II">Advanced League II</option>
+        <option value="Advanced League I">Advanced League I</option>
+        <option value="Intermediate League II">Intermediate League II</option>
+        <option value="Intermediate League I">Intermediate League I</option>
+        <option value="Beginner League II">Beginner League II</option>
+        <option value="Beginner League I">Beginner League I</option>
+        <option value="Newbie League">Newbie League</option>
       </select>
     </div>
 
@@ -183,13 +190,9 @@
 
   <script>
     const FALLBACK = {
-      updatedAt: "2026-12-26",
+      updatedAt: "2026-12-27",
       guilds: [
-        { tag: "F&M", name: "Ukrainian Legion", league: "Master", trophies: 2700, prevTrophies: 2840, emblem: "" },
-        { tag: "UAF", name: "UA Forces", league: "Master", trophies: 2750, prevTrophies: 2710, emblem: "" },
-        { tag: "KRA", name: "Kyiv Raiders", league: "Expert", trophies: 2390, prevTrophies: 2390, emblem: "" },
-        { tag: "LVI", name: "Lviv Knights", league: "Expert", trophies: 2800, prevTrophies: 2265, emblem: "" },
-        { tag: "TER", name: "Ternopil Vanguard", league: "Intermediate", trophies: 1840, prevTrophies: 1840, emblem: "" }
+        { tag: "F&M", name: "Fight and Move UKR", league: "Master League", trophies: 12403, prevTrophies: 12403, emblem: "" }
       ]
     };
 
@@ -201,17 +204,16 @@
 
     function buildRanked(guilds) {
       const currSorted = [...guilds].sort((a, b) => b.trophies - a.trophies);
-      const currRankMap = new Map(currSorted.map((g, i) => [g.tag.toLowerCase(), i + 1]));
+      const currRankMap = new Map(currSorted.map((g, i) => [g.tag, i + 1]));
 
       const prevSorted = [...guilds].sort((a, b) =>
         (b.prevTrophies ?? b.trophies) - (a.prevTrophies ?? a.trophies)
       );
-      const prevRankMap = new Map(prevSorted.map((g, i) => [g.tag.toLowerCase(), i + 1]));
+      const prevRankMap = new Map(prevSorted.map((g, i) => [g.tag, i + 1]));
 
       return currSorted.map(g => {
-        const key = g.tag.toLowerCase();
-        const rank = currRankMap.get(key);
-        const prevRank = g.prevRank ?? prevRankMap.get(key);
+        const rank = currRankMap.get(g.tag);
+        const prevRank = g.prevRank ?? prevRankMap.get(g.tag);
         const shift = prevRank - rank;
         const delta = g.trophies - (g.prevTrophies ?? g.trophies);
         return { ...g, rank, shift, delta };
